@@ -1,0 +1,15 @@
+node_modules
+dist
+.agents
+.angular
+.claude
+.cursor
+.github
+.vscode
+.idea
+openspec
+obsidian
+pages
+plans
+package-lock.json
+*.md

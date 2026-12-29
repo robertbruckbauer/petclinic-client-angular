@@ -1,10 +1,10 @@
 ---
 category: building
 related:
-  - moc.md
+  - MOC.md
   - container-runtime-image.md
 status: current
-updated: 2026-10-23
+updated: 2026-12-29
 ---
 
 # Service worker update files must never be cached

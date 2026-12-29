@@ -1,10 +1,10 @@
 ---
 category: building
 related:
-  - moc.md
-  - ../client/moc.md
+  - MOC.md
+  - ../client/MOC.md
 status: current
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 # Runtime image is `nginx-unprivileged`, pinned by index digest

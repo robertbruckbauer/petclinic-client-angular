@@ -4,7 +4,7 @@ type: moc
 related:
   - ../index.md
 status: current
-updated: 2026-09-14
+updated: 2026-12-29
 ---
 
 # Server — map of contents

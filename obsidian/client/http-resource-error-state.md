@@ -1,9 +1,9 @@
 ---
 category: client
 related:
-  - moc.md
+  - MOC.md
 status: current
-updated: 2026-10-16
+updated: 2026-12-29
 ---
 
 # `httpResource` throws when read in an error state

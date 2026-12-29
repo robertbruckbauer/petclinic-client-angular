@@ -6,41 +6,70 @@ Defines the home page of the Angular client.
 
 ## Requirements
 
-### Requirement: Home page at the root route
+### Requirement: /
 
-The client application SHALL provide a home page that is rendered at the root route.
+The system SHALL provide a home page at the root route that welcomes the user and shows the current application version.
 
-#### Scenario: Root URL shows the home page
+```wiremd
+# pageTitle
+
+welcomeText
+
+((versionBadge))
+```
+
+#### Scenario: buildingBlock.properties
+
+- **WHEN** the building block is accessed
+- **THEN** the building block SHALL have:
+  - type: form
+- **AND** it SHALL be read-only
+
+#### Scenario: route.properties
 
 - **WHEN** the root URL of the application is opened
-- **THEN** the home page is rendered
+- **THEN** the building block is rendered
+- **AND** the route SHALL have:
+  - pathParameters: none
+  - queryParameters: none
 
-### Requirement: Home page shows the current application version
+#### Scenario: route.load
 
-The home page SHALL show the current version of the application.
-The version SHALL be taken from the `VERSION` file in the repository root.
-The version SHALL NOT be maintained in a second place in the source code.
+- **WHEN** the building block is accessed
+- **THEN** the system SHALL retrieve the version from the static `VERSION` file served with the application
+- **AND** the retrieval SHALL NOT use a REST operation
 
-#### Scenario: Version is shown
-
-- **GIVEN** the `VERSION` file contains `0.1`
-- **WHEN** the home page is rendered
-- **THEN** it displays `0.1`
-
-#### Scenario: Version follows the VERSION file
-
-- **GIVEN** the content of the `VERSION` file is changed and the application is built again
-- **WHEN** the home page is rendered
-- **THEN** it displays the new content of the `VERSION` file
-- **AND** no source file other than `VERSION` was edited
-
-#### Scenario: Version is shown in the container
-
-- **WHEN** the home page is rendered from a container started from the container image
-- **THEN** it displays the content of the `VERSION` file at the time the image was built
-
-#### Scenario: Version is not available
+#### Scenario: route.failure
 
 - **WHEN** the version cannot be loaded
-- **THEN** the home page still renders
-- **AND** it shows a neutral placeholder instead of the version
+- **THEN** the building block SHALL still be rendered
+
+#### Scenario: pageTitle.properties
+
+- **WHEN** the building block is rendered
+- **THEN** pageTitle SHALL have:
+  - displayName: "Petclinic"
+  - visible: true
+
+#### Scenario: welcomeText.properties
+
+- **WHEN** the building block is rendered
+- **THEN** welcomeText SHALL have:
+  - displayName: "Welcome to the Petclinic."
+  - visible: true
+
+#### Scenario: versionBadge.properties
+
+- **WHEN** the building block is rendered
+- **THEN** versionBadge SHALL have:
+  - displayName: "Version {version}"
+  - binding: the content of the `VERSION` file without surrounding whitespace
+  - emptyDisplay: "Version —"
+  - visible: true
+  - style: primary
+
+#### Scenario: versionBadge.dependency
+
+- **GIVEN** the `VERSION` file exists
+- **WHEN** the building block is rendered
+- **THEN** versionBadge SHALL display the content of the `VERSION` file

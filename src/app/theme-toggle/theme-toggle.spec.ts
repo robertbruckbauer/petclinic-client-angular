@@ -32,6 +32,12 @@ describe('ThemeToggle', () => {
     expect(document.documentElement.dataset['theme']).toBe('light');
   });
 
+  it('does not store a choice the user has not made', async () => {
+    mockSystem(true);
+    await render();
+    expect(localStorage.getItem('theme')).toBeNull();
+  });
+
   it('persists the choice on toggle', async () => {
     mockSystem(false);
     const input = await render();

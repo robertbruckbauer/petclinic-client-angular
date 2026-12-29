@@ -24,7 +24,7 @@ bash ./.claude/link-skills.sh
 ## Building
 
 ```sh
-npm test
+npm test -- --no-watch
 ```
 
 ```sh

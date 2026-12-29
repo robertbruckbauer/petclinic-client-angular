@@ -20,11 +20,14 @@ export class ThemeToggle {
 
   constructor() {
     effect(() => {
-      const theme = this.dark() ? 'dark' : 'light';
-      document.documentElement.dataset['theme'] = theme;
-      try {
-        localStorage.setItem('theme', theme);
-      } catch {}
+      document.documentElement.dataset['theme'] = this.dark() ? 'dark' : 'light';
     });
+  }
+
+  protected toggle(): void {
+    this.dark.set(!this.dark());
+    try {
+      localStorage.setItem('theme', this.dark() ? 'dark' : 'light');
+    } catch {}
   }
 }

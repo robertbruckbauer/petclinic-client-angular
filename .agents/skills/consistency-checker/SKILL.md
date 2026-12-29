@@ -8,11 +8,11 @@ description: 'Validate the consistency of documentation artifacts; use for promp
 ### Check Obsidian structural rules
 
 - Every knowledge note under `obsidian/` has frontmatter with `category`, `related`, `status`, `updated:`.
-- `category` is one of the existing category directories under `obsidian/`; no category directory exists without a `moc.md`.
-- Every category has exactly one MOC at `obsidian/{category}/moc.md`, with frontmatter `category`, `type: moc`, `related`, `status`, `updated:`.
-- The vault root `obsidian/index.md` exists, with frontmatter `type: index`, `related`, `status`, `updated:`, and links to every category's `moc.md` file.
+- `category` is one of the existing category directories under `obsidian/`; no category directory exists without a `MOC.md`.
+- Every category has exactly one MOC at `obsidian/{category}/MOC.md`, with frontmatter `category`, `type: moc`, `related`, `status`, `updated:`.
+- The vault root `obsidian/index.md` exists, with frontmatter `type: index`, `related`, `status`, `updated:`, and links to every category's `MOC.md` file.
 - No `[[wikilink]]` syntax appears anywhere — only standard Markdown links.
-- No orphan notes: every knowledge note is linked from its category's `moc.md`, and has at least one `related:` entry (frontmatter or body). No broken relative links anywhere, including in `moc.md`/`index.md`.
+- No orphan notes: every knowledge note is linked from its category's `MOC.md`, and has at least one `related:` entry (frontmatter or body). No broken relative links anywhere, including in `MOC.md`/`index.md`.
 - A note with `status: stale` or `status: superseded` carries a one-line explanation and is not cited elsewhere as if it were current guidance; a `superseded` note keeps a link to whatever superseded it, and vice versa.
 
 ### Check OpenSpec structural rules

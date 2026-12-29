@@ -29,6 +29,8 @@ Do not add a line break.
 
 ### Commit and push version changes
 
+Ask before executing commands.
+
 ```bash
 git add .
 git commit -m 'version: {version}'
@@ -36,6 +38,8 @@ git push
 ```
 
 ### Create and push version tag
+
+Ask before executing commands.
 
 ```bash
 git tag {version}
